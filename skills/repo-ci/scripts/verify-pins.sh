@@ -58,6 +58,9 @@ while IFS= read -r line; do
   name=${target%@*}
   ref=${target##*@}
   repo=$(cut -d/ -f1-2 <<<"$name")
+  # The lockfile keys an action in a subdirectory, such as
+  # github/codeql-action/init, by its repository: github/codeql-action@ref.
+  lock_key="$repo@$ref"
   latest=$(latest_release "$repo")
 
   if [[ $ref =~ ^[0-9a-f]{40}$ ]]; then
@@ -81,13 +84,13 @@ while IFS= read -r line; do
   elif [[ $name == */.github/workflows/* ]]; then
     printf 'UNPINNED\t%s\t%s\t-\t%s\n' "$target" "$ref" "$latest"
     status=1
-  elif [[ -f $lockfile ]] && grep -qF "'$target':" "$lockfile" \
+  elif [[ -f $lockfile ]] && grep -qF "'$lock_key':" "$lockfile" \
     && ! [[ $ref =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     # Locked, but to a branch or partial tag that can move. zizmor's ref-pin
     # policy accepts these, so this job is what catches them.
     printf 'FLOATING\t%s\t%s\t-\t%s\n' "$target" "$ref" "$latest"
     status=1
-  elif [[ -f $lockfile ]] && grep -qF "'$target':" "$lockfile"; then
+  elif [[ -f $lockfile ]] && grep -qF "'$lock_key':" "$lockfile"; then
     printf 'LOCKED\t%s\t%s\t%s\t%s\n' "$target" "$ref" "$(release_date "$repo" "$ref")" "$latest"
   else
     printf 'UNPINNED\t%s\t%s\t-\t%s\n' "$target" "$ref" "$latest"
