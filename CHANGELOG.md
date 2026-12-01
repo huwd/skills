@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- repo-ci 0.1.1: `verify-pins.sh` finds an action at a path inside its
+  repository, such as `github/codeql-action/init`, in `actions.lock`, which
+  keys it by the repository. It reported every such action as `UNPINNED`,
+  so the Verify SHA pins job failed in any repository using one, such as
+  a repository running CodeQL.
+
 ## [0.5.0]
 
 - commit-messages 0.2.2: point a series headed for a pull request to
