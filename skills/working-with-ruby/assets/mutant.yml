@@ -1,0 +1,13 @@
+# Mutation testing: https://github.com/mbj/mutant
+# Free for open-source projects; usage must be declared. A commercial
+# project needs a licence and `usage: commercial`.
+usage: opensource
+integration:
+  name: rspec
+includes:
+  - lib
+requires:
+  - my_gem # the library's entry point, as `require` takes it
+matcher:
+  subjects:
+    - MyGem* # the library's top-level namespace

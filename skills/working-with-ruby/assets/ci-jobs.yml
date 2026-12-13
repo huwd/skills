@@ -1,0 +1,82 @@
+# Jobs to add under `jobs:` in an existing pull-request workflow that has
+# `permissions: contents: read`. Replace each TAG with the action's
+# current release tag, resolved upstream, and lock it as repo-ci does.
+# Set ruby-version to the version the repository's other jobs use.
+
+  mutant:
+    name: mutant
+    # Mutation testing on the code a pull request changes. Start with
+    # continue-on-error: true; remove it once a full run has no survivors.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@TAG
+        with:
+          persist-credentials: false
+          # mutant --since compares against the base branch, so it needs history
+          fetch-depth: 0
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@TAG
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - name: Run mutant on changed code
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: bundle exec mutant run --since "origin/${BASE_REF}"
+
+  quality:
+    name: quality
+    # Advisory: never fails the pull request.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@TAG
+        with:
+          persist-credentials: false
+          # RubyCritic checks out the base branch to score it
+          fetch-depth: 0
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@TAG
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      # RubyCritic compares named branches; the pull request is checked
+      # out on a detached HEAD.
+      - name: Name the branches to compare
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git switch --create rubycritic-head
+          git branch rubycritic-base "origin/${BASE_REF}"
+      # Compare mode fails with only the console format; HTML writes
+      # build_details.txt and the report to upload.
+      - name: Compare with the base branch (RubyCritic)
+        run: bundle exec rubycritic lib --no-browser --branch rubycritic-base --format html
+      - name: Write RubyCritic summary
+        if: always()
+        run: |
+          if [ -f tmp/rubycritic/compare/build_details.txt ]; then
+            {
+              echo "### RubyCritic"
+              echo
+              sed 's/rubycritic-base/base/; s/rubycritic-head/this pull request/; s/$/  /' tmp/rubycritic/compare/build_details.txt
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload RubyCritic report
+        if: always()
+        uses: actions/upload-artifact@TAG
+        with:
+          name: rubycritic
+          path: tmp/rubycritic
+          retention-days: 14
+      # debride conflicts with prism 2 in the bundle, so it runs outside
+      # it. Bump this version by hand: Dependabot cannot see it.
+      - name: Find methods nothing calls (debride)
+        run: |
+          gem install debride --version 1.15.2 --no-document
+          debride --whitelist .debride-allowlist lib | tee debride.txt
+          { echo "### debride"; echo; echo '```text'; cat debride.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
