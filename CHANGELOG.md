@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.1]
+
 - working-with-ruby 0.1.1: keep SimpleCov from starting under mutant.
   mutant loads `spec_helper.rb` for each partial run, so coverage gates
   judged that run alone and failed the mutant job even when every
