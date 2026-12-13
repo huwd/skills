@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- repo-ci 0.1.2: `verify-pins.sh` prints `-` for the date of a tag with no
+  release, and for the latest release of a repository with none. It
+  printed GitHub's error JSON in those columns, because `gh api` writes
+  the error body to stdout when a request fails.
+
 ## [0.6.0]
 
 - Add working-with-ruby 0.1.0: add and maintain code-quality tooling in a

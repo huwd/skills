@@ -32,13 +32,24 @@ lockfile=.github/workflows/actions.lock
 status=0
 seen=$'\n'
 
+# A failed gh api call still writes the error body to stdout, so keep its
+# output only when it succeeds.
 release_date() { # repo tag -> publication date, or "-" when the tag has no release
-  gh api "repos/$1/releases/tags/$2" --jq .published_at 2>/dev/null || echo "-"
+  local date
+  if date=$(gh api "repos/$1/releases/tags/$2" --jq .published_at 2>/dev/null); then
+    echo "$date"
+  else
+    echo "-"
+  fi
 }
 
 latest_release() { # repo -> "tag<TAB>date", or "-<TAB>-"
-  gh api "repos/$1/releases/latest" --jq '.tag_name + "\t" + .published_at' 2>/dev/null \
-    || printf -- '-\t-\n'
+  local latest
+  if latest=$(gh api "repos/$1/releases/latest" --jq '.tag_name + "\t" + .published_at' 2>/dev/null); then
+    echo "$latest"
+  else
+    printf -- '-\t-\n'
+  fi
 }
 
 # `uses: TARGET # TAG`, optionally quoted: group 1 is TARGET, group 3 is TAG.

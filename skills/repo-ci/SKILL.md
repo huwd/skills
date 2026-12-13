@@ -13,7 +13,7 @@ compatibility: >-
   the github/gh-actions-lock extension, and `actionlint` with `shellcheck`.
   Falls back to SHA pins where the extension is unavailable.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Repository CI
