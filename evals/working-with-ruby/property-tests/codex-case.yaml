@@ -1,0 +1,4 @@
+name: property-tests
+runner: codex
+skill: working-with-ruby
+scaffold_script: scaffold.sh
