@@ -16,6 +16,7 @@ that read the [Agent Skills](https://agentskills.io/specification) format.
 | [`dependabot-pr-review`](skills/dependabot-pr-review) | Reviews one or all open Dependabot PRs and gives a merge / verify / investigate / hold verdict |
 | [`technical-writing`](skills/technical-writing) | Writes and edits Markdown to the repository's style guide, and checks it with the repository's linters |
 | [`interface-design`](skills/interface-design) | Designs, builds and reviews web interfaces from the project's design system or named tokens, with research-backed interaction rules, dark mode, focus and an audit for LLM interface smells |
+| [`huwd-house-style`](skills/huwd-house-style) | Applies Huw's personal visual style, in reading and tool densities, as CSS tokens and a Tailwind theme (draft) |
 
 ## Installing
 
