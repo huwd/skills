@@ -2,7 +2,7 @@
 name: working-with-ruby
 description: Raise and keep up the code quality of a Ruby gem or application with mutation testing (mutant), coverage gates (SimpleCov), property-based tests (Rantly), RuboCop, dependency audits (bundler-audit), quality reports (RubyCritic, debride) and YARD coverage, adding each as its own pull request and keeping its CI job passing. Use when adding or tuning any of these in a Ruby repository, when a mutant, coverage or quality job fails, or when asked to bring a Ruby project up to the same standard as another. Explaining how these tools work does not start this workflow. Not for general Ruby coding, or for CI action pinning, which repo-ci covers.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Working with Ruby

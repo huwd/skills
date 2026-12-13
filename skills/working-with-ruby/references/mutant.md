@@ -23,6 +23,28 @@ bundle exec mutant run 'Foo::Bar#baz'      # one method
 A survivor prints as `evil:Subject:file:line` followed by a diff of the
 mutation. The summary's `Alive:` count is the number of survivors.
 
+### Keep coverage gates out of mutant's runs
+
+mutant loads `spec_helper.rb` for every partial run. If SimpleCov starts
+there with coverage gates, it measures only the specs mutant chose, fails
+the gates and exits with status 2. The mutant job then fails even when
+every mutation is killed. In CI, where the gates are on, this happens on
+every run. Do not start SimpleCov under mutant:
+
+```ruby
+unless defined?(Mutant)
+  require "simplecov"
+  SimpleCov.start do
+    # existing configuration and gates
+  end
+end
+```
+
+Check `spec_helper.rb` before adding the CI job; a local run without `CI`
+set will not show the failure. Coverage of 0 lines out of 0 is a sign that
+mutant loaded the library before SimpleCov started: the guard is still
+needed, since a change to load order can switch the gates back on.
+
 ## Know which specs mutant runs
 
 mutant does not run the whole suite against a method. It runs the

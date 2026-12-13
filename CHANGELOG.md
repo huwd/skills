@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- working-with-ruby 0.1.1: keep SimpleCov from starting under mutant.
+  mutant loads `spec_helper.rb` for each partial run, so coverage gates
+  judged that run alone and failed the mutant job even when every
+  mutation was killed.
+
 - repo-ci 0.1.2: `verify-pins.sh` prints `-` for the date of a tag with no
   release, and for the latest release of a repository with none. It
   printed GitHub's error JSON in those columns, because `gh api` writes
