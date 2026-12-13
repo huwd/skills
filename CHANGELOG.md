@@ -9,6 +9,10 @@
   research without its identity, audits for LLM interface smells, and
   checks contrast with `scripts/contrast.py`.
 
+- Add huwd-house-style 0.1.0 (draft): Huw's personal visual style as CSS
+  tokens and a Tailwind v4 theme, with reading and tool densities. Its
+  typeface, accent and motif are still open.
+
 ## [0.6.1]
 
 - working-with-ruby 0.1.1: keep SimpleCov from starting under mutant.

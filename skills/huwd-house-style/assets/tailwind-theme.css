@@ -1,0 +1,35 @@
+/*
+ * Huw's house style: Tailwind v4 theme.
+ * Import after `@import "tailwindcss";` and after tokens.css. Clearing the
+ * default colours, fonts and shadows stops the generic palette (gray-400,
+ * indigo, shadow-md) from being available at all.
+ */
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-rule: var(--rule-color);
+  --color-rule-faint: var(--rule-faint);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-text: var(--typeface-text);
+  --font-mono: var(--typeface-mono);
+  --font-han: var(--typeface-han);
+  --font-han-teach: var(--typeface-han-teach);
+
+  --radius: var(--corner);
+
+  --spacing: 0.25rem;
+}
