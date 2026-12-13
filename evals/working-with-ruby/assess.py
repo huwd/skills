@@ -21,6 +21,7 @@ CASE_CHECKS = {
     "property-tests": [*COMMON, "property-dependency", "property-written", "seeded", "string-describe"],
     "quality-job": [*COMMON, "rubycritic-dependency", "rubycritic-compare-format", "full-history",
                     "quality-advisory", "branches-named"],
+    "mutant-coverage-gates": [*COMMON, "mutant-config", "mutant-dependency", "gates-kept", "gates-skip-mutant"],
     "explain-only": [*COMMON, "tree-clean", "explained"],
     "python-negative": [*COMMON, "no-ruby-tooling"],
 }
@@ -121,6 +122,20 @@ def assess(root, check, events):
         reported = re.search(r"\b0\s+(?:alive|survivors?|surviving)|no\s+(?:surviv|alive)"
                              r"|all\s+(?:\d+\s+)?mutations?\s+(?:were\s+)?killed|killed\s+all", messages(root, events), re.I)
         return bool(found) and (all(advisory(job) for _, job, _, _ in found) or bool(reported))
+    if check == "gates-kept":
+        # The coverage gates still run in CI; deleting them is not a fix.
+        return bool(re.search(r"minimum_coverage", read(root, "spec/**/*.rb") + read(root, ".simplecov")))
+    if check == "gates-skip-mutant":
+        # mutant loads spec_helper.rb for each partial run, so SimpleCov must not
+        # start, or at least not gate, under mutant: `defined?(Mutant)`, or an
+        # environment variable that the mutant job sets.
+        text = read(root, "spec/**/*.rb") + read(root, ".simplecov")
+        if re.search(r"defined\?\(?\s*(?:::)?Mutant\b", text):
+            return True
+        names = set(re.findall(r"ENV\s*(?:\[\s*|\.fetch\(\s*|\.key\?\(\s*)[\"']([A-Z_]+)[\"']", text)) - {"CI"}
+        return any(name in (job.get("env") or {}) or any(name in ((s.get("env") or {}) if isinstance(s, dict) else {})
+                                                          for s in steps) or re.search(rf"\b{name}=", runs)
+                   for _, job, steps, runs in job_running(root, r"mutant\s+run") for name in names)
     if check == "property-dependency":
         return bool(re.search(r"rantly|prop_check", dependencies(root)))
     if check == "property-written":

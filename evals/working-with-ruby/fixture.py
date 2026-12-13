@@ -103,6 +103,31 @@ jobs:
     "AGENTS.md": "# Repository instructions\n\nBranch as <type>/<short-description> and use Conventional Commits.\n",
 }
 
+# The Ruby gem after its coverage-gates pull request: SimpleCov starts in
+# spec_helper.rb and enforces minimums only when CI is set.
+COVERED = {
+    **RUBY,
+    "Gemfile": 'source "https://rubygems.org"\n\ngemspec\n\ngroup :development, :test do\n'
+               '  gem "simplecov", "~> 0.22", require: false\nend\n',
+    "spec/spec_helper.rb": '''\
+# frozen_string_literal: true
+
+require "simplecov"
+
+SimpleCov.start do
+  enable_coverage :branch
+  add_filter "/spec/"
+
+  if ENV["CI"]
+    minimum_coverage line: 100, branch: 100
+    minimum_coverage_by_file line: 100, branch: 100
+  end
+end
+
+require "slugkit"
+''',
+}
+
 PYTHON = {
     "pyproject.toml": '[project]\nname = "slugkit"\nversion = "0.3.0"\nrequires-python = ">=3.12"\n\n'
                       '[dependency-groups]\ndev = ["pytest>=8"]\n',
@@ -113,7 +138,7 @@ PYTHON = {
     "AGENTS.md": "# Repository instructions\n\nRun `uv run pytest` for the tests.\n",
 }
 
-CASES = {"add-mutant": RUBY, "property-tests": RUBY, "quality-job": RUBY, "explain-only": RUBY,
+CASES = {"add-mutant": RUBY, "mutant-coverage-gates": COVERED, "property-tests": RUBY, "quality-job": RUBY, "explain-only": RUBY,
          "python-negative": PYTHON}
 
 
