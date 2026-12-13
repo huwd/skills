@@ -1,0 +1,14 @@
+# SkillSpector baseline — findings listed here are suppressed on future scans.
+# Reviewed 2026-12-13 against SkillSpector 2.12.0 static mode (--no-llm).
+#
+# A scoped rule rather than a fingerprint, which breaks on any edit to
+# SKILL.md. It matches only the LP3 "no tool scope" finding, by a glob over
+# the whole message; any other rule is still reported.
+version: 2
+scanner_version: 2.12.0
+rules:
+- id: LP3
+  path: SKILL.md
+  message: "Skill declares no tool scope*"
+  reason: "assets/property_helper.rb is a template the skill copies into the target repository's spec/support, not code the skill runs; its only capability is reading PROPERTY_SEED and RANTLY_VERBOSE from the environment in that repository's test suite. Declaring allowed-tools would not describe it, and the repo keeps frontmatter harness-neutral."
+fingerprints: []

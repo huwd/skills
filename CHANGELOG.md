@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Add working-with-ruby 0.1.0: add and maintain code-quality tooling in a
+  Ruby project, one pull request per tool: coverage gates, RuboCop with a
+  generated exclusion file, bundler-audit, mutation testing with mutant,
+  property-based tests with Rantly and advisory RubyCritic and debride
+  reports. Covers how mutant selects specs, repeatable property seeds,
+  RubyCritic's compare mode in CI, running debride outside the bundle, and
+  checking that each new check fails on broken code.
+
 - repo-ci 0.1.1: `verify-pins.sh` finds an action at a path inside its
   repository, such as `github/codeql-action/init`, in `actions.lock`, which
   keys it by the repository. It reported every such action as `UNPINNED`,
