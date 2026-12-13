@@ -13,6 +13,9 @@ setup() {
   # shellcheck disable=SC2016
   fake gh '
 case "$*" in
+  # A tag with no release: gh writes the error body to stdout and fails.
+  "api repos/"*"/releases/tags/v9.9.9"*|"api repos/norelease/"*)
+    printf "{\"message\":\"Not Found\",\"status\":\"404\"}"; exit 1 ;;
   "api repos/"*"/releases/latest"*) printf "v4.0.0\t2026-01-02T00:00:00Z\n" ;;
   "api repos/"*"/releases/tags/"*) echo "2026-01-01T00:00:00Z" ;;
   *) echo "unexpected gh call: $*" >&2; exit 1 ;;
@@ -68,4 +71,22 @@ lock() {
   run .github/scripts/verify-pins.sh
   [ "$status" -eq 1 ]
   [[ $output == *$'UNPINNED\tactions/checkout@v4.0.0'* ]]
+}
+
+@test "a locked tag with no release shows - for its date" {
+  workflow actions/checkout@v9.9.9
+  lock actions/checkout@v9.9.9
+  run .github/scripts/verify-pins.sh
+  [ "$status" -eq 0 ]
+  [[ $output == *$'LOCKED\tactions/checkout@v9.9.9\tv9.9.9\t-\tv4.0.0'* ]]
+  [[ $output != *Not\ Found* ]]
+}
+
+@test "a repository with no releases shows - for its latest release" {
+  workflow norelease/action@v1.0.0
+  lock norelease/action@v1.0.0
+  run .github/scripts/verify-pins.sh
+  [ "$status" -eq 0 ]
+  [[ $output == *$'LOCKED\tnorelease/action@v1.0.0\tv1.0.0\t-\t-\t-'* ]]
+  [[ $output != *Not\ Found* ]]
 }
