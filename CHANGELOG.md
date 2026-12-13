@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0]
+
 - Add working-with-ruby 0.1.0: add and maintain code-quality tooling in a
   Ruby project, one pull request per tool: coverage gates, RuboCop with a
   generated exclusion file, bundler-audit, mutation testing with mutant,
