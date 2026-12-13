@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Add interface-design 0.1.0: design, build and review web interfaces.
+  Follows the project's design system first, or sets up named tokens for
+  spacing, type, colour roles with dark values and focus before building.
+  Applies interaction rules from the GOV.UK Design System's published
+  research without its identity, audits for LLM interface smells, and
+  checks contrast with `scripts/contrast.py`.
+
 ## [0.6.1]
 
 - working-with-ruby 0.1.1: keep SimpleCov from starting under mutant.
