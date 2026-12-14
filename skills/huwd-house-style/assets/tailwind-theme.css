@@ -19,6 +19,7 @@
   --color-rule-faint: var(--rule-faint);
   --color-accent: var(--accent);
   --color-focus: var(--focus);
+  --color-link-visited: var(--link-visited);
   --color-error: var(--error);
   --color-success: var(--success);
   --color-transparent: transparent;

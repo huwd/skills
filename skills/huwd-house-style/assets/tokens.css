@@ -1,28 +1,41 @@
 /*
  * Huw's house style: tokens.
- * Draft. Identity choices marked "choice" are still open; see SKILL.md.
- * Contrast ratios are against --paper in each mode.
+ * Contrast ratios are against --paper in each mode (light / dark).
+ * The reference implementation is huwdiprose.co.uk; its /style/ page shows
+ * every token in use.
  */
 
 :root {
   color-scheme: light dark;
 
-  /* Colour roles */
-  --ink:        light-dark(#111111, #ececec); /* 18.9:1 / 15.6:1 */
-  --ink-2:      light-dark(#555555, #a3a3a3); /* 7.5:1 / 7.3:1, secondary text */
-  --paper:      light-dark(#ffffff, #141414);
-  --paper-2:    light-dark(#f4f4f2, #1d1d1d); /* grouped areas, code */
+  /* Colour roles. The light paper is blue-tinted to match the dark one. */
+  --ink:        light-dark(#111111, #ececec); /* 17.6:1 / 14.7:1 */
+  --ink-2:      light-dark(#555555, #a3a3a3); /* 7.0:1 / 6.9:1, secondary text */
+  --paper:      light-dark(#f5f7fa, #171a23);
+  --paper-2:    light-dark(#e9edf3, #1f2330); /* grouped areas, code; ink 16.1:1 / 13.3:1 */
   --rule-color: var(--ink);                   /* structural rules */
-  --rule-faint: light-dark(#c8c8c8, #3d3d3d); /* decorative only, 1.7:1 */
-  --accent:     light-dark(#b8321f, #ff7d63); /* choice; 6.0:1 / 7.3:1 */
-  --focus:      var(--accent);                /* choice: the accent's job */
-  --error:      light-dark(#a4001f, #ff8a9a); /* to check against the accent */
-  --success:    light-dark(#1f6b3a, #7fd49a);
+  --rule-faint: light-dark(#c5ccd6, #3a4050); /* decorative only, 1.5:1 / 1.7:1 */
+  --accent:     light-dark(#2b4fb8, #76cbff); /* royal blue, 6.7:1 / 9.7:1 */
+  --error:      light-dark(#a4001f, #ff8a9a); /* 7.5:1 / 7.7:1 */
+  --success:    light-dark(#1f6b3a, #7fd49a); /* 6.1:1 / 9.8:1 */
   --print-ink:  #000000;
 
-  /* Type */
-  --typeface-text: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; /* choice */
-  --typeface-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The accent means "you are here": the current page and keyboard focus. */
+  --focus:   var(--accent);
+  --current: var(--accent);
+  --primary: var(--ink);    /* the primary button stays ink */
+
+  /* Links: ink text with an accent underline; the underline is the cue.
+     Visited links turn violet. */
+  --link-colour:    var(--ink);
+  --link-underline: var(--accent);
+  --link-hover:     var(--accent);
+  --link-visited:   light-dark(#7b3fa8, #d0a6ff); /* 6.3:1 / 8.8:1 */
+
+  /* Type. The system face differs by device: San Francisco, Segoe UI,
+     Roboto, or the desktop's own; self-host Inter if it must match. */
+  --typeface-text: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  --typeface-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --typeface-han: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --typeface-han-teach: "LXGW WenKai", "Kaiti SC", "STKaiti", KaiTi, serif;
 
@@ -42,10 +55,10 @@
   --rule: 2px;
   --rule-heavy: 5px;
   --focus-width: 3px;
-  --corner: 0;             /* choice */
+  --corner: 3px;           /* soft, never rounded cards */
   --target-min: 44px;
-  --measure: 68ch;
-  --text-min: 0.875rem; /* 14px: nothing smaller */
+  --measure: 43rem;        /* about 70 characters */
+  --text-min: 0.875rem;    /* 14px: nothing smaller */
 
   /* Density defaults: tool */
   --text-size: 1rem;
@@ -53,9 +66,12 @@
   --flow: 1em;
   --flow-break: 1.5em;
   --flow-heading: 1.5em;
+  --flow-after-heading: 0.5em;
   --title: 2rem;
   --title-leading: 1.15;
   --title-tracking: -0.01em;
+  --h2: 1.35em;
+  --h3: 1.15em;
 }
 
 .reading {
@@ -64,9 +80,9 @@
   --flow: 1.25em;
   --flow-break: 2em;
   --flow-heading: 2em;
-  --title: clamp(2.25rem, 1.5rem + 4vw, 4rem); /* 36–64px */
-  --title-leading: 1.05;
-  --title-tracking: -0.02em;
+  --title: clamp(2rem, 1.6rem + 2vw, 2.75rem); /* 32–44px */
+  --h2: 1.5em;
+  --h3: 1.2em;
 }
 
 .tool {
@@ -74,10 +90,11 @@
   --leading: 1.5;
 }
 
-/* A manual theme switch sets data-theme on <html>. */
+/* Optional manual theme switch: set data-theme on <html>. Without it the
+   theme follows the reader's system setting. */
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
 @media print {
-  :root { color-scheme: light; --ink: var(--print-ink); }
+  :root { color-scheme: light; --ink: var(--print-ink); --paper: #ffffff; }
 }
