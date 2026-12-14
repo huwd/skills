@@ -9,9 +9,12 @@
   research without its identity, audits for LLM interface smells, and
   checks contrast with `scripts/contrast.py`.
 
-- Add huwd-house-style 0.1.0 (draft): Huw's personal visual style as CSS
-  tokens and a Tailwind v4 theme, with reading and tool densities. Its
-  typeface, accent and motif are still open.
+- Add huwd-house-style 0.1.0: Huw's personal visual style as CSS tokens
+  and a Tailwind v4 theme, with reading and tool densities. Ink on
+  blue-tinted paper (`#f5f7fa`, or `#171a23` in dark mode), the system
+  sans, quiet titles with a heavy rule, 3px corners, and royal blue
+  marking only the current page and keyboard focus. Links are ink with a
+  blue underline; visited links turn violet.
 
 ## [0.6.1]
 
