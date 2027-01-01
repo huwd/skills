@@ -19,6 +19,7 @@ dependabot-pr-review
 dependabot-review-skill-thoughtbot
 Deursen
 di Biase
+Downe
 eg
 Fregnan
 GDS
@@ -35,6 +36,7 @@ gh
 (?i)dep
 (?i)deprecations
 Godfrey
+Greenway
 Greiler
 Guerrouj
 ie
@@ -47,15 +49,19 @@ ie
 (?i)initializers
 Kemerer
 Kononenko
+Loosemore
 (?i)maintainers?
 (?i)multiline
 (?i)namespaced
 (?i)overfitting
+Pahlka
 (?i)parsers
 Paulk
+Platformland
 (?i)preflight
 (?i)prerelease
 (?i)rebases
+Recoding
 (?i)Refetch
 (?i)regexes
 (?i)relaxable
@@ -63,7 +69,10 @@ Paulk
 (?i)reviewable
 Rantly
 Rigby
+Rumelt
 (?i)runbooks?
+Shirky
+Terrett
 Tilford
 (?i)unprefixed
 (?i)unreferenced
