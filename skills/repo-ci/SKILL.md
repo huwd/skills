@@ -13,7 +13,7 @@ compatibility: >-
   the github/gh-actions-lock extension, and `actionlint` with `shellcheck`.
   Falls back to SHA pins where the extension is unavailable.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Repository CI
@@ -104,7 +104,7 @@ or container images. Pin a reusable workflow to the commit its tag
 resolves to now:
 
 ```sh
-gh api repos/OWNER/REPO/commits/TAG --jq .sha
+gh api repos/OWNER/REPO/commits/refs/tags/TAG --jq .sha
 ```
 
 Write `uses: OWNER/REPO/.github/workflows/FILE.yml@SHA # TAG`, with the
@@ -178,13 +178,15 @@ skill's [scripts/verify-pins.sh](scripts/verify-pins.sh), or the copy in
 `.github/scripts/` if the repository has one. It reads the workflows and
 calls the GitHub API; it writes nothing. If the repository has a lockfile,
 also run `gh actions-lock --no-fix`. Without the script,
-resolve each pin's tag with `gh api repos/OWNER/REPO/commits/TAG --jq .sha`
+resolve each pin's tag with `gh api repos/OWNER/REPO/commits/refs/tags/TAG --jq .sha`
 and compare.
 
 The script prints a status per pin: `OK`, `LOCKED`, `MISMATCH` with the
 tag's actual commit, `NO-TAG` for a SHA without a version comment,
-`FLOATING` for a locked branch or partial tag, `UNPINNED`, or
-`UNRESOLVED`. It exits 1 if any pin is not `OK` or `LOCKED`.
+`FLOATING` for a locked branch or partial tag, `UNPINNED`, `UNRESOLVED`
+when the comment is not a tag, or `UNPARSED` for a `uses` line it cannot
+read. Rewrite an `UNPARSED` step as `uses: OWNER/REPO@REF` on one line. It
+exits 1 if any pin is not `OK` or `LOCKED`.
 
 A newer release is not a fault. Compare its date with the Dependabot
 cooldown for that ecosystem: a release inside the cooldown is a deliberate

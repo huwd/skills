@@ -24,6 +24,13 @@
   marking only the current page and keyboard focus. Links are ink with a
   blue underline; visited links turn violet.
 
+- repo-ci 0.1.3: `verify-pins.sh` no longer reports a locked action as
+  `UNPINNED` when its owner or repository name has capital letters. It now
+  fails in four cases that used to pass: a `uses` line it cannot read, a
+  floating ref on a last line with no newline, a missing file, and a SHA
+  pin whose comment is a branch or a SHA. Repositories that copied the
+  script need to copy it again.
+
 ## [0.6.1]
 
 - working-with-ruby 0.1.1: keep SimpleCov from starting under mutant.
