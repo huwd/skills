@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0]
+
 - service-design 0.1.1: stop treating diagnosis and delivery as
   alternatives. Work that is cheap to undo still needs a stated guess at
   the problem, and shipping is how to test it.
