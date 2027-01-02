@@ -235,10 +235,27 @@ document, without a skill, and drafted one. What helped, or would have:
 
 The interview prompt is a starting point for the "define" mode.
 
-## Settled so far
+## What the tests changed
+
+The [eval results](../evals/service-design/README.md) moved the design away
+from the proposals above:
+
+- **The context check comes first.** Without the skill, no run asked what an
+  app was for, or noticed that a product document was too vague to use.
+- **There is no guidance on reviewing a journey.** All three runs did this
+  well without help.
+- **Cutting scope, checking the code and accepting a decision need little
+  guidance.** Agents already did these.
+- **The principles for choosing moved to a reference file.** `SKILL.md` keeps
+  only the instruction to judge options against the core problem.
+
+One proposed test has not been run: the owner declining a record.
+
+## Settled
 
 - The skill is called `service-design`.
-- `SKILL.md` carries about 12 principles. Guidance for reviewing a journey
-  and for resolving tensions between principles goes in reference files.
+- `SKILL.md` covers the context check, recommending, recording and consent.
+  The interview guide and the principles for choosing are reference files,
+  and the product document template is an asset.
 - Decisions are kept out of the product document and recorded only with the
   owner's agreement.
