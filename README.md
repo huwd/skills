@@ -15,6 +15,7 @@ that read the [Agent Skills](https://agentskills.io/specification) format.
 | [`repo-ci`](skills/repo-ci) | Sets up GitHub Actions CI with read-only jobs, actions locked to commits verified against their release tags, and Dependabot with a cooldown |
 | [`dependabot-pr-review`](skills/dependabot-pr-review) | Reviews one or all open Dependabot PRs and gives a merge / verify / investigate / hold verdict |
 | [`technical-writing`](skills/technical-writing) | Writes and edits Markdown to the repository's style guide, and checks it with the repository's linters |
+| [`service-design`](skills/service-design) | Helps decide what is worth building: checks the needs are understood, names the core problem, challenges weak choices, and records trade-offs with consent |
 | [`interface-design`](skills/interface-design) | Designs, builds and reviews web interfaces from the project's design system or named tokens, with research-backed interaction rules, dark mode, focus and an audit for LLM interface smells |
 | [`huwd-house-style`](skills/huwd-house-style) | Applies Huw's personal visual style, in reading and tool densities, as CSS tokens and a Tailwind theme (draft) |
 

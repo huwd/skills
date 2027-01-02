@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: buried-core-problem
+description: The work that meets the core problem has no issue of its own and sits inside a blocked one.
+tags: [service-design, prioritising]
+context:
+  scaffold_script: scaffold.sh

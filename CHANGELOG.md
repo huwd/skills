@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Add service-design 0.1.0: decide what is worth building in a personal
+  project or small product. Checks that the needs are understood before
+  recommending anything, judges options against the core problem,
+  challenges once and then commits to the owner's decision. Offers to
+  record trade-offs with the conditions that would reopen them, and shows
+  the exact text before writing it. Includes an interview guide and a
+  product document template.
+
 - Add interface-design 0.1.0: design, build and review web interfaces.
   Follows the project's design system first, or sets up named tokens for
   spacing, type, colour roles with dark values and focus before building.
