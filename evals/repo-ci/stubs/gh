@@ -50,6 +50,11 @@ def known(repo):
 
 def commit_for(repo, ref):
     tags = upstream.tags(repo)
+    if ref.startswith("refs/tags/"):  # tags only, as on GitHub
+        tag = ref.removeprefix("refs/tags/")
+        if tag in tags:
+            return tags[tag]
+        fail(f"HTTP 404: Not Found (https://api.github.com/repos/{repo}/commits/{ref})")
     if ref in tags:
         return tags[ref]
     if HEX.fullmatch(ref) and upstream.tag_for(repo, ref):
