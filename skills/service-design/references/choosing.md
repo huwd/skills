@@ -40,7 +40,7 @@ all of them produces a report, not a choice.
 
 | Conflict | Rule |
 | --- | --- |
-| Diagnose first, or ship to learn | If it is cheap to undo, ship something small. If not, such as a data model, diagnose first. |
+| Diagnose first, or ship to learn | Do both. State your best guess at the problem and what you expect to change, then ship the smallest thing that tests it. Check more first when being wrong is costly to undo, such as with a data model. |
 | Fix the basics, or focus on what matters most | Repair anything that stops the core outcome. After that, focus and leave minor flaws. |
 | Whole outcome, or limited time | Keep every step and make each one simpler. |
 | Cut unusual cases, or include everyone | An unusual case can go. A person who needs it and can't use it is a barrier, not an edge case. |
