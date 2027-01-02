@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- service-design 0.1.1: stop treating diagnosis and delivery as
+  alternatives. Work that is cheap to undo still needs a stated guess at
+  the problem, and shipping is how to test it.
+
 - Add service-design 0.1.0: decide what is worth building in a personal
   project or small product. Checks that the needs are understood before
   recommending anything, judges options against the core problem,

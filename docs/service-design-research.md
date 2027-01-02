@@ -14,7 +14,7 @@ Ideas are paraphrased and attributed. No book text is stored here.
 
 | Source | Read | Used for |
 | --- | --- | --- |
-| Richard Rumelt, *Good Strategy/Bad Strategy* (2011) | Chapters 3, 5, 7 and 17 | Diagnosis, focus, testing a judgement |
+| Richard Rumelt, *Good Strategy/Bad Strategy* (2011) | Chapters 3, 5, 7, 16 and 17 | Diagnosis, focus, testing a judgement |
 | Ryan Singer, *Shape Up* | Chapters 2 to 9, 14 and 15 | Scoping, choosing, stopping |
 | Jennifer Pahlka, *Recoding America* (2023) | Chapters 3, 12 and 13 | Requirements, learning during delivery |
 | Richard Pope, *Platformland* (2024) | Patterns, strategy and main points from chapters 2, 3, 7 and 8; some patterns from 9 and 10 | Explaining state, history and decisions |
@@ -35,7 +35,8 @@ Singer.
 
 - **Diagnose before prescribing.** Say what is going on and what makes it
   hard. A goal, or "it underperforms", is a result and not a diagnosis
-  (Rumelt).
+  (Rumelt). It is an educated guess that can't be proven, and delivery is
+  how you test it. The less certain things are, the nearer to aim.
 - **Ask when, not what.** Find the moment the current way broke down. A
   request for a calendar turned out to be a need to see free slots
   (Singer).
@@ -108,7 +109,8 @@ Singer.
 
 | Tension | Proposed rule |
 | --- | --- |
-| Rumelt diagnoses first; Greenway and others start by delivering | If being wrong is cheap to undo, ship something small. If not, such as a data model, diagnose first. |
+| Rumelt and Greenway and others both treat delivery as the test of a guess. They differ on how much to write down first | Always state the guess: what is wrong, and what you expect to change. A sentence will do if being wrong is cheap. Check more first if it isn't, such as with a data model. |
+| Rumelt goes for the critical problem; Greenway and others start with small, safe projects to earn trust | A personal project has no one to win over, so start on the core problem, with a small first step. |
 | Singer drops ideas that don't win; a decision log keeps them | Log decisions and what would reopen them. Don't maintain a ranked backlog. |
 | Downe and the design principles favour simplicity; Pope warns against hiding too much | Keep the main path simple, with the explanation one step away. |
 | Downe fixes the basics before adding anything new; Rumelt concentrates effort where it gives an advantage | Repair anything that stops the main outcome first. After that, put effort where it counts most and leave minor flaws. |
